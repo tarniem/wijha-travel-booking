@@ -1,4 +1,4 @@
-![Wijha]
+
 <p align="center"><img src="screenshots/cover.png" width="600"></p>
 
 # ✈️ وجهة | Wijha
