@@ -1,4 +1,5 @@
-![Wijha](<p>img src="screenshots/cover.png" width=600"</p>)
+![Wijha]
+<p align="center"><img src="screenshots/cover.png" width="600"></p>
 
 # ✈️ وجهة | Wijha
 A Flutter app for booking flights and hotels (UI prototype with sample data).
