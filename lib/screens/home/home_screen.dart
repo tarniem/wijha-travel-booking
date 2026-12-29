@@ -1,5 +1,3 @@
-import 'dart:core';
-
 import 'package:fluentui_icons/fluentui_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:tickets_app/base/res/media.dart';
@@ -12,104 +10,180 @@ import '../../base/widgets/app_double_text.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  // Premium Color Palette Constants
+  static const Color navyPrimary = Color(0xFF002366);
+  static const Color ivoryBackground = Color(0xFFFDF5E6);
+  static const Color goldAccent = Color(0xFFD4AF37);
+  static const Color sandSoft = Color(0xFFF5F5F0);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppStyles.bgColor,
+      backgroundColor: ivoryBackground, // Warm Ivory Background
       body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 20),
         children: [
           const SizedBox(height: 40),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(
-                //to put space between the 2 children(column/container)
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    // to align the start of the two texts
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Good Morning",
-                          style: AppStyles.headLineStyle3
-                              .copyWith(color: Colors.black)),
-                      //to put space between the 2 texts using SizedBoxed widget
-                      SizedBox(height: 5),
-                      Text(
-                        "Book Tickets",
-                        style: AppStyles.headLineStyle1,
-                      ),
-                    ],
-                  ),
-                  Container(
-                    height: 50,
-                    width: 50,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        image:
-                            DecorationImage(image: AssetImage(AppMedia.logo))),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: Color(0xFFF4F6FD)),
-                child: const Row(children: [
-                  // decoration : BoxDecoration(
-                  // padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
-                  Icon(FluentSystemIcons.ic_fluent_search_regular),
-                  Text("search"),
-                ]),
-              ),
-              const SizedBox(height: 20),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                AppDoubleText(
-                  bigText: 'Upcoming Flights               ',
-                  smallText: 'view all',
-                  func: () => {Navigator.pushNamed(context, "all_tickets")},
-                ),
-              ]),
-              const SizedBox(height: 20),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Container(
-                  child: Row(
+          _buildHeader(),
+          const SizedBox(height: 25),
+          _buildSearchBar(),
+          const SizedBox(height: 30),
+          _buildSectionHeader(
+            context,
+            title: "Upcoming Flights",
+            actionText: "View all",
+            routeName: "all_tickets",
+          ),
+          const SizedBox(height: 15),
+          _buildHorizontalTicketList(),
+          const SizedBox(height: 30),
+          _buildSectionHeader(
+            context,
+            title: "Luxury Hotels",
+            actionText: "Explore",
+            routeName: "all_tickets", // Preserving existing logic
+          ),
+          const SizedBox(height: 15),
+          _buildHorizontalHotelList(),
+        ],
+      ),
+    );
+  }
 
-                    children: ticketList
-                        .map((singleTicket) => TicketView(
-                              ticket: singleTicket,
-                            ))
-                        .toList(),
-                  ),
+  /// Premium Greeting Header
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Good Morning",
+                style: AppStyles.headLineStyle3.copyWith(
+                  color: navyPrimary.withOpacity(0.7),
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.5,
                 ),
               ),
-              const SizedBox(height: 20),
-              Row(children: [
-                AppDoubleText(
-                  bigText: 'Hotels                                  ',
-                  smallText: 'View all',
-                  func: () => {Navigator.pushNamed(context, "all_tickets")},
-                )
-              ]),
-              const SizedBox(height: 20),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: hotelList
-                  .take(3)
-                      .map((singleHotel) => Hotel(
-                            hotel: singleHotel,
-                          ))
-                      .toList(),
+              const SizedBox(height: 4),
+              Text(
+                "Book Your Journey",
+                style: AppStyles.headLineStyle1.copyWith(
+                  color: navyPrimary,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
                 ),
-              )
-            ]),
+              ),
+            ],
+          ),
+          Container(
+            height: 55,
+            width: 55,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: goldAccent.withOpacity(0.3), width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: navyPrimary.withOpacity(0.1),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                )
+              ],
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image: AssetImage(AppMedia.logo),
+              ),
+            ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Elegant Search Bar
+  Widget _buildSearchBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          color: sandSoft,
+          border: Border.all(color: Colors.white, width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.03),
+              blurRadius: 15,
+              offset: const Offset(0, 5),
+            )
+          ],
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              FluentSystemIcons.ic_fluent_search_regular,
+              color: goldAccent,
+              size: 22,
+            ),
+            const SizedBox(width: 12),
+            Text(
+              "Where would you like to go?",
+              style: AppStyles.headLineStyle4.copyWith(
+                color: navyPrimary.withOpacity(0.4),
+                fontSize: 15,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Reusable Section Header with proper alignment
+  Widget _buildSectionHeader(BuildContext context,
+      {required String title, required String actionText, required String routeName}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: AppDoubleText(
+        bigText: title,
+        smallText: actionText,
+        func: () => Navigator.pushNamed(context, routeName),
+      ),
+    );
+  }
+
+  /// Optimized Horizontal Ticket List
+  Widget _buildHorizontalTicketList() {
+    return SizedBox(
+      height: 185, // Fixed height for consistency
+      child: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        scrollDirection: Axis.horizontal,
+        itemCount: ticketList.length,
+        separatorBuilder: (context, index) => const SizedBox(width: 16),
+        itemBuilder: (context, index) {
+          return TicketView(ticket: ticketList[index]);
+        },
+      ),
+    );
+  }
+
+  /// Optimized Horizontal Hotel List
+  Widget _buildHorizontalHotelList() {
+    return SizedBox(
+      height: 320, // Adjusted for premium card aspect ratio
+      child: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        scrollDirection: Axis.horizontal,
+        itemCount: hotelList.take(3).length,
+        separatorBuilder: (context, index) => const SizedBox(width: 16),
+        itemBuilder: (context, index) {
+          return Hotel(hotel: hotelList[index]);
+        },
       ),
     );
   }

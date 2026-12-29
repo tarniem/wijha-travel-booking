@@ -1,38 +1,25 @@
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+class AppStyles {
+  // Luxury Palette
+  static const Color navy = Color(0xFF002366);
+  static const Color gold = Color(0xFFD4AF37);
+  static const Color ivory = Color(0xFFFDF5E6);
+  static const Color sand = Color(0xFFF5F5F0);
+  static const Color sage = Color(0xFF8A9A5B);
 
-Color primary = const Color(0xFF687daf);
-class AppStyles{
+  static const Color textColor = Color(0xFF1A1A1A);
+  static const Color secondaryTextColor = Color(0xFF5E5E5E);
 
-static Color primaryColor = primary;
-static Color bgColor = Color(0xFFeeedf2);
-static Color textColor = Color(0xFF3b3b3b);
-static Color ticketBlue = Color(0xFF526799);
-static Color ticketOrange = Color(0xFFF37B67);
-static Color kakiColor = Color(0xFFd2bdb6);
-static Color planeColor = Color(0xFFBFC2DF);
-static Color findTicketsColor = Color(0xD91130CE);
-static Color halfCircleColor = Color(0xFF189999);
-static Color ticketWhite = Color(0xFFFFFFFF);
+  static TextStyle headLineStyle1 = const TextStyle(
+      fontSize: 28, fontWeight: FontWeight.bold, color: navy, letterSpacing: -0.5);
 
-static TextStyle textStyle = TextStyle(
-    fontSize: 16, fontWeight: FontWeight.w500,color:textColor);
-static TextStyle headLineStyle1 = TextStyle(
-    fontSize: 26, fontWeight: FontWeight.w500);
-static TextStyle headLineStyle2 = TextStyle(
-    fontSize: 21,fontWeight: FontWeight.bold,color:textColor);
+  static TextStyle headLineStyle2 = const TextStyle(
+      fontSize: 22, fontWeight: FontWeight.bold, color: navy);
 
-static TextStyle headLineStyle3 = TextStyle(
-    fontSize: 17, fontWeight: FontWeight.w500,color: AppStyles.primaryColor);
-static TextStyle headLineStyle4 = TextStyle(
-    fontSize: 15, fontWeight: FontWeight.w500,color: AppStyles.primaryColor);
-static TextStyle headLineStyle5 = TextStyle(
-    fontSize: 15, fontWeight: FontWeight.w500,color: Colors.black);
-static TextStyle headLineStyle6 = TextStyle(
-    fontSize: 15, fontWeight: FontWeight.w500,color: Colors.grey.shade500);
+  static TextStyle headLineStyle3 = const TextStyle(
+      fontSize: 18, fontWeight: FontWeight.w600, color: secondaryTextColor);
+
+  static TextStyle headLineStyle4 = const TextStyle(
+      fontSize: 14, fontWeight: FontWeight.w500, color: Colors.grey);
 }
-
-
-

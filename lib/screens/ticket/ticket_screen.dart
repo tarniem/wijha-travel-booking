@@ -1,199 +1,97 @@
-import 'package:barcode_widget/barcode_widget.dart';
+// lib/screens/ticket/ticket_screen.dart
 import 'package:flutter/material.dart';
-import 'package:tickets_app/base/res/media.dart';
+import 'package:barcode_widget/barcode_widget.dart'; // Requires barcode_widget package
 import 'package:tickets_app/base/res/styles/app_styles.dart';
 import 'package:tickets_app/base/utils/all_json.dart';
-import 'package:tickets_app/base/widgets/app_column_text_layout.dart';
-import 'package:tickets_app/base/widgets/app_layoutBuilder_widgets.dart';
 import 'package:tickets_app/base/widgets/ticket_view.dart';
 import 'package:tickets_app/screens/search/widgets/app_ticket_tabs.dart';
-import 'package:tickets_app/screens/search/widgets/ticket_positioned_circle.dart';
-
 class TicketScreen extends StatelessWidget {
   const TicketScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppStyles.bgColor,
+      backgroundColor: AppStyles.ivory,
       body: Stack(
         children: [
           ListView(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             children: [
-              SizedBox(height: 40),
-              Text(
-                "Tickets",
-                style: AppStyles.headLineStyle1.copyWith(color: Colors.black),
-              ),
-              SizedBox(height: 20),
-              AppTicketTabs(text1: "Upcoming", text2: "Previous"),
-              SizedBox(height: 20),
-              Container(
-                //padding: EdgeInsets.only(left: 16),
-                margin: EdgeInsets.symmetric(horizontal: 16),
-                height: 158,
-                child: TicketView(
-                  ticket: ticketList[0],
-                  wholeScreen: true,
-                  isColor: true,
-                  isColorS: true,
-                ),
-              ),
-              SizedBox(height: 1),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-                margin: EdgeInsets.symmetric(horizontal: 15),
-                decoration: BoxDecoration(
-                  color: AppStyles.ticketWhite,
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        AppColumnTextLayout(
-                          topText: "Flutter DB",
-                          bottomText: "Passenger",
-                          // alignment: CrossAxisAlignment.start,
+              const SizedBox(height: 60),
+              Text("Your Boarding Passes", style: AppStyles.headLineStyle1),
+              const SizedBox(height: 25),
+              const AppTicketTabs(text1: "Upcoming", text2: "History"),
+              const SizedBox(height: 30),
 
-                          isColor: true,
-                        ),
-                        AppColumnTextLayout(
-                          topText: "1441121",
-                          bottomText: "Passport",
-                          //alignment: CrossAxisAlignment.start,
-                          isColor: true,
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    AppLayoutBuilderWidgets(
-                      //isColor: true,
-                      randomDivider: 15,
-                      width: 5,
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        AppColumnTextLayout(
-                          topText: "231 7656775",
-                          bottomText: "Number of E-tickets",
-                          isColor: true,
-                          align: CrossAxisAlignment.start,
-                        ),
-                        AppColumnTextLayout(
-                          topText: "B1441121",
-                          bottomText: "Booking code",
-                          isColor: true,
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    AppLayoutBuilderWidgets(
-                      isColor: true,
-                      randomDivider: 15,
-                      width: 5,
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Column(
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                        //ممكن بس نعمل SCALE
-                                        height: 50,
-                                        width: 50,
-                                        child: Image.asset(AppMedia.visaCard)),
-                                    Text(
-                                      " *** 2462",
-                                      style: AppStyles.headLineStyle5,
-                                    )
-                                  ],
-                                ),
-                                Text(
-                                  "Payment method",
-                                  style: AppStyles.headLineStyle6,
-                                )
-                              ],
-                            )
-                          ],
-                        ),
-                        AppColumnTextLayout(
-                          topText: "\$299.99",
-                          bottomText: "Price",
-                          //alignment: CrossAxisAlignment.start,
-                          isColor: true,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-          SizedBox(height: 1),
+              // The "Active" Ticket
+              _buildDetailedTicket(),
 
-          //BOTTOM OF THE TICKET SECTION
-              Container(
-                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-                  margin: EdgeInsets.symmetric(horizontal: 15),
-                decoration: BoxDecoration(
-                color: AppStyles.ticketWhite,
-                borderRadius: BorderRadius.only(
-                    bottomRight: Radius.circular(21),
-                    bottomLeft: Radius.circular(21)),),
-                  child:Container(
-                      decoration: BoxDecoration(
-                        //color: AppStyles.ticketOrange,
-                        ),
-                    height: 60,
-                    child: ClipRRect(
-
-                    borderRadius: BorderRadius.circular(15),
-                      child: BarcodeWidget( barcode: Barcode.code128(), data: 'www.ticket.com',
-                      drawText: false,
-                      color: AppStyles.textColor,
-                      width: double.infinity,),
-
-                    ),
-
-                  )
-
-
-              ),
-              SizedBox(height: 20),
-              Container(
-                //padding: EdgeInsets.only(left: 16),
-                margin: EdgeInsets.symmetric(horizontal: 16),
-                height: 161,
-                child: TicketView(
-                  ticket: ticketList[0],
-                  wholeScreen: true,
-
-                ),
-              ),
-
-              ],
+              const SizedBox(height: 25),
+              // Secondary Ticket Preview
+              TicketView(ticket: ticketList[1], isColor: true),
+            ],
           ),
-          TicketPositionedCircle(position: true),
-          TicketPositionedCircle(position: false),
-
         ],
       ),
-
     );
   }
+
+  Widget _buildDetailedTicket() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [BoxShadow(color: AppStyles.navy.withOpacity(0.05), blurRadius: 30)],
+      ),
+      child: Column(
+        children: [
+          TicketView(ticket: ticketList[0], isColor: true),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                _buildDetailRow("Passenger", "Flutter Dev", "Passport", "A2441121"),
+                const Divider(height: 40, thickness: 0.5),
+                _buildDetailRow("Booking Code", "B7721L", "Class", "Business"),
+                const SizedBox(height: 30),
+                // Premium Barcode
+                Container(
+                  height: 80,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: AppStyles.sand,
+                  ),
+                  child: BarcodeWidget(
+                    barcode: Barcode.code128(),
+                    data: 'https://premium-travel.com/ticket/123',
+                    drawText: false,
+                    color: AppStyles.navy,
+                    width: double.infinity,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDetailRow(String t1, String b1, String t2, String b2) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _column(t1, b1),
+        _column(t2, b2, alignEnd: true),
+      ],
+    );
+  }
+
+  Widget _column(String top, String bottom, {bool alignEnd = false}) => Column(
+    crossAxisAlignment: alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+    children: [
+      Text(top, style: AppStyles.headLineStyle4),
+      Text(bottom, style: AppStyles.headLineStyle3.copyWith(color: AppStyles.navy)),
+    ],
+  );
 }
